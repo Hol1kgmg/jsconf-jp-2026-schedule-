@@ -1,26 +1,69 @@
-# small-claude-temp
+# Event Schedule
 
-## Prerequisites
+Vanilla JavaScript で動作する、複数イベント対応のスケジュールビューアです。ビルドツールやフレームワークは不要で、GitHub Pages などの静的ホスティングで動作します。
 
-This project uses [mise](https://mise.jdx.dev/) for tool management.
+## ローカルでの確認
 
-If you haven't installed `mise` yet:
-
-```bash
-# Install mise (macOS)
-brew install mise
-# OR via curl
-curl https://mise.run | sh
-
-# Shell integration (for zsh)
-echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
-source ~/.zshrc
-```
-
-## Setup
+ES Modules と JSON を読み込むため、ファイルを直接開くのではなくローカル HTTP サーバーを使ってください。
 
 ```bash
-mise run setup
+python3 -m http.server 8000
 ```
 
-This installs the tools in `mise.toml` and registers the `lefthook` pre-commit hook (gitleaks secret scan).
+ブラウザで http://localhost:8000 を開きます。
+
+## イベントの追加
+
+1. `data/schedules/` にイベントの JSON ファイルを追加します。
+2. `events.json` の `events` 配列にイベント情報を追加します。
+
+`events.json` の例：
+
+```json
+{
+  "events": [
+    {
+      "id": "example-conf-2027",
+      "name": "Example Conference 2027",
+      "subtitle": "Track A・B｜日本語版",
+      "schedule": "./data/schedules/example-conf-2027.json",
+      "officialScheduleUrl": "https://example.com/schedule",
+      "officialScheduleLabel": "公式スケジュール"
+    }
+  ]
+}
+```
+
+スケジュール JSON の形式：
+
+```json
+{
+  "id": "example-conf-2027",
+  "name": "Example Conference 2027",
+  "date": "2027-01-01",
+  "tracks": ["Track A", "Track B"],
+  "slots": [
+    {
+      "time": "10:00–10:30",
+      "events": [
+        ["セッション", "セッションタイトル", "登壇者", "Japanese"],
+        null
+      ]
+    },
+    {
+      "time": "10:30–11:00",
+      "shared": "休憩"
+    }
+  ]
+}
+```
+
+- `tracks` の配列がトラック数と表示名を決めます。トラック数はイベントごとに変更できます。
+- `slots` は時間帯ごとの配列です。
+- `events` は `tracks` と同じ順序でセッションを並べます。空きトラックは `null` にします。
+- 全トラック共通の予定（休憩・開場など）は `shared` を使います。
+- `events.json` に登録したイベントだけがセレクターに表示されます。
+
+## URL共有
+
+イベントIDは `event`、選択したセッションは `s` クエリパラメーターに保存されます。イベントを切り替えると前のイベントの選択状態は引き継がれません。
