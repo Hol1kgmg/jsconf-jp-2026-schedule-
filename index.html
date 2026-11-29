@@ -4,46 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
+<meta name="description" content="技術カンファレンスのスケジュールをイベントごとにチェック。">
 <title>Tech Event Schedule Manager</title>
 <style>
 :root{color-scheme:light;--ink:#182230;--muted:#667085;--line:#e5e7eb;--bg:#f5f7fb;--card:#fff;--accent:#3157c8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:30px max(18px,calc((100% - 1200px)/2));background:#111827;color:white}
-h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#cbd5e1}.header-inner{max-width:1200px;margin:auto}.header-actions{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.share-button{border:0;border-radius:8px;padding:10px 15px;background:#fff;color:#182230;font-weight:750;cursor:pointer}.share-button:hover{background:#e8edff}.share-status{font-size:13px;color:#cbd5e1}
-main{max-width:1200px;margin:24px auto;padding:0 16px}
-.note{color:var(--muted);font-size:13px;margin:0 0 18px}
-.slot{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.slot-head{padding:10px 14px;background:#eef2ff;color:#243b82;font-weight:750;display:flex;justify-content:space-between;gap:12px}
-.tracks{display:grid;grid-template-columns:repeat(var(--track-count,4),minmax(0,1fr))}
-.track{padding:14px;border-right:1px solid var(--line);min-width:0}.track:last-child{border:0}
-.track-name{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
-.event{padding:10px 0;border-top:1px solid var(--line)}.event:first-of-type{border-top:0}
-.event h3{font-size:14px;line-height:1.45;margin:0 0 4px}.event.selectable{cursor:pointer;border:1px solid transparent;border-radius:9px;padding:11px;margin:4px 0;transition:background .15s,border-color .15s}.event.selectable:hover{background:#f5f7ff;border-color:#c7d2fe}.event.selectable:focus-visible{outline:3px solid #8095f5;outline-offset:2px}.event.selected{background:#fff1b8;border-color:#e6b422;box-shadow:inset 4px 0 #d69e00}.event.selected:hover{background:#ffedaa}.meta{font-size:12px;color:var(--muted)}
-.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;background:#eef2f7;color:#475467;margin:0 0 5px}
-.empty{color:#98a2b3;font-size:13px;padding:10px 0}
-.shared{padding:12px 14px;text-align:center;color:#475467;background:#fafafa;font-weight:650}
-footer{max-width:1200px;margin:20px auto 40px;padding:0 16px;color:var(--muted);font-size:13px}
-a{color:inherit}
-@media(max-width:720px){main{margin:16px auto}.tracks{grid-template-columns:1fr}.track{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}.track:last-child{border-bottom:0}.track-name{margin-bottom:2px}.slot-head{font-size:14px}}
-.event-selector{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.event-selector label{font-size:13px;color:#cbd5e1;font-weight:700}
-.event-selector select{max-width:100%;min-width:220px;border:1px solid #64748b;border-radius:8px;padding:9px 12px;background:#fff;color:#182230;font:inherit}
-.header-actions{margin-top:12px}
-@media(max-width:720px){.event-selector select{width:100%}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#111827;color:white;padding:64px 20px 58px}.hero{max-width:1080px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:800;color:#a5b4fc}h1{font-size:clamp(32px,6vw,52px);line-height:1.12;margin:14px 0}.hero p{color:#cbd5e1;font-size:17px;margin:0;max-width:650px}
+main{max-width:1080px;margin:42px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.section-head h2{font-size:22px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.event-card{display:flex;flex-direction:column;min-height:220px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:transform .16s,border-color .16s,box-shadow .16s}
+.event-card:hover{transform:translateY(-3px);border-color:#a5b4fc;box-shadow:0 12px 28px #18223012}.event-card:focus-visible{outline:3px solid #8095f5;outline-offset:3px}
+.event-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent)}.event-card h3{font-size:22px;margin:12px 0 6px}.event-card p{margin:0;color:var(--muted);font-size:14px}.event-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;font-weight:750;color:var(--accent)}.arrow{font-size:20px}
+.empty{padding:28px;background:white;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted)}
+footer{max-width:1080px;margin:48px auto 28px;padding:0 20px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="header-inner">
-<h1 id="eventTitle">Tech Event Schedule Manager</h1>
-<p id="eventSubtitle">Your schedule, across every tech event.</p>
-<div class="event-selector"><label for="eventSelector">EVENT</label><select id="eventSelector" aria-label="イベントを選択"></select></div>
-<div class="header-actions"><button type="button" class="share-button" id="shareButton">選択内容を共有</button><span class="share-status" id="shareStatus" aria-live="polite">セッションをクリックして選択</span></div>
+<header><div class="hero">
+<div class="eyebrow">YOUR CONFERENCE COMPANION</div>
+<h1>Tech Event<br>Schedule Manager</h1>
+<p>気になる技術イベントを選んで、セッションをチェック。<br>あなたの参加プランを、イベントごとに組み立てよう。</p>
 </div></header>
 <main>
-<p class="note" id="scheduleNote">セッションをクリックすると選択状態になり、同じ時間帯では1つだけ選べます。選択内容はURLに反映されます。「選択内容を共有」で、そのURLをコピーできます。</p>
-<div id="schedule" aria-live="polite"></div>
+<div class="section-head"><div><h2>イベントを選ぶ</h2><p>参加したいイベントのスケジュールを開きます。</p></div></div>
+<div class="events" id="events" aria-live="polite"><p class="empty">イベント一覧を読み込んでいます…</p></div>
 </main>
-<footer id="eventFooter"></footer>
-<script type="module" src="./js/app.js"></script>
+<footer>Tech Event Schedule Manager · Your schedule, across every tech event.</footer>
+<script type="module" src="./js/hub.js"></script>
 </body>
 </html>
