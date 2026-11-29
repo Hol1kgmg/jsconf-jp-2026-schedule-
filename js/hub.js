@@ -26,7 +26,7 @@ function makeCard(event) {
 
 async function initialize() {
   try {
-    const response = await fetch(new URL("./events.json", import.meta.url));
+    const response = await fetch(new URL("../events.json", import.meta.url));
     if (!response.ok) throw new Error("イベント一覧を読み込めませんでした");
     const registry = await response.json();
     if (!Array.isArray(registry.events) || registry.events.length === 0) {
