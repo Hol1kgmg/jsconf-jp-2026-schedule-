@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Tech Event Schedule Manager</title>
+<style>
+:root{color-scheme:light;--ink:#182230;--muted:#667085;--line:#e5e7eb;--bg:#f5f7fb;--card:#fff;--accent:#3157c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:24px max(18px,calc((100% - 1200px)/2));background:#111827;color:white}
+.header-inner{max-width:1200px;margin:auto}h1{margin:12px 0 6px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#cbd5e1}
+.back-link{display:inline-flex;color:#c7d2fe;text-decoration:none;font-size:13px;font-weight:700}.back-link:hover{text-decoration:underline}
+.event-selector{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.event-selector label{font-size:13px;color:#cbd5e1;font-weight:700}.event-selector select{max-width:100%;min-width:220px;border:1px solid #64748b;border-radius:8px;padding:9px 12px;background:#fff;color:#182230;font:inherit}
+.header-actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}.share-button{border:0;border-radius:8px;padding:10px 15px;background:#fff;color:#182230;font-weight:750;cursor:pointer}.share-button:hover{background:#e8edff}.share-status{font-size:13px;color:#cbd5e1}
+main{max-width:1200px;margin:24px auto;padding:0 16px}.note{color:var(--muted);font-size:13px;margin:0 0 18px}
+.slot{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.slot-head{padding:10px 14px;background:#eef2ff;color:#243b82;font-weight:750;display:flex;justify-content:space-between;gap:12px}
+.tracks{display:grid;grid-template-columns:repeat(var(--track-count,4),minmax(0,1fr))}.track{padding:14px;border-right:1px solid var(--line);min-width:0}.track:last-child{border:0}.track-name{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
+.event{padding:10px 0;border-top:1px solid var(--line)}.event h3{font-size:14px;line-height:1.45;margin:0 0 4px}.event.selectable{cursor:pointer;border:1px solid transparent;border-radius:9px;padding:11px;margin:4px 0;transition:background .15s,border-color .15s}.event.selectable:hover{background:#f5f7ff;border-color:#c7d2fe}.event.selectable:focus-visible{outline:3px solid #8095f5;outline-offset:2px}.event.selected{background:#fff1b8;border-color:#e6b422;box-shadow:inset 4px 0 #d69e00}.event.selected:hover{background:#ffedaa}.meta{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;background:#eef2f7;color:#475467;margin:0 0 5px}.empty{color:#98a2b3;font-size:13px;padding:10px 0}.shared{padding:12px 14px;text-align:center;color:#475467;background:#fafafa;font-weight:650}
+footer{max-width:1200px;margin:20px auto 40px;padding:0 16px;color:var(--muted);font-size:13px}a{color:inherit}
+@media(max-width:720px){main{margin:16px auto}.tracks{grid-template-columns:1fr}.track{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}.track:last-child{border-bottom:0}.track-name{margin-bottom:2px}.slot-head{font-size:14px}.event-selector select{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="back-link" href="../../">← イベント一覧へ戻る</a>
+<h1 id="eventTitle">Tech Event Schedule Manager</h1>
+<p id="eventSubtitle">イベントスケジュール</p>
+<div class="event-selector"><label for="eventSelector">EVENT</label><select id="eventSelector" aria-label="イベントを選択"></select></div>
+<div class="header-actions"><button type="button" class="share-button" id="shareButton">選択内容を共有</button><span class="share-status" id="shareStatus" aria-live="polite">セッションをクリックして選択</span></div>
+</div></header>
+<main>
+<p class="note" id="scheduleNote">セッションをクリックすると選択状態になり、同じ時間帯では1つだけ選べます。選択内容はURLに反映されます。「選択内容を共有」で、そのURLをコピーできます。</p>
+<div id="schedule" aria-live="polite"></div>
+</main>
+<footer id="eventFooter"></footer>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>
