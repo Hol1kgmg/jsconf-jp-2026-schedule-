@@ -7,6 +7,14 @@
       "schedule": "./data/schedules/jsconf-jp-2026.json",
       "officialScheduleUrl": "https://jsconf.jp/2026/ja/schedule",
       "officialScheduleLabel": "JSConf JP 2026 公式スケジュール"
+    },
+    {
+      "id": "devfest-tokyo-2026",
+      "name": "GDG DevFest Tokyo 2026",
+      "subtitle": "Track A・B・C・Hands-on｜2026年11月29日",
+      "schedule": "./data/schedules/devfest-tokyo-2026.json",
+      "officialScheduleUrl": "https://df26.gdgs.jp/tokyo/#sessions",
+      "officialScheduleLabel": "GDG DevFest Tokyo 2026 公式サイト"
     }
   ]
 }
