@@ -100,7 +100,8 @@ async function initialize() {
     return option;
   }));
 
-  const pathEvent = location.pathname.match(/\\/events\\/([^/]+)\\/?$/)?.[1];
+  const pathParts = location.pathname.split("/").filter(Boolean);
+  const pathEvent = pathParts[pathParts.length - 2] === "events" ? pathParts[pathParts.length - 1] : null;
   const requestedEvent = new URLSearchParams(location.search).get("event") || (pathEvent ? decodeURIComponent(pathEvent) : null);
   await selectEvent(requestedEvent, { updateHistory: !requestedEvent || events.some((event) => event.id === requestedEvent) });
 }
