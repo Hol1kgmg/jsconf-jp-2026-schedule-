@@ -1,0 +1,12 @@
+{
+  "events": [
+    {
+      "id": "jsconf-jp-2026",
+      "name": "JSConf JP 2026",
+      "subtitle": "Track A・B・C・D｜日本語版",
+      "schedule": "./data/schedules/jsconf-jp-2026.json",
+      "officialScheduleUrl": "https://jsconf.jp/2026/ja/schedule",
+      "officialScheduleLabel": "JSConf JP 2026 公式スケジュール"
+    }
+  ]
+}
