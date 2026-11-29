@@ -1,0 +1,151 @@
+{
+  "id": "devfest-tokyo-2026",
+  "name": "GDG DevFest Tokyo 2026",
+  "date": "2026-11-29",
+  "tracks": [
+    "Track A｜AIと「書く」",
+    "Track B｜AIが「動く」",
+    "Track C｜AIで「つくる」",
+    "Hands-on｜AIを「体験する」"
+  ],
+  "slots": [
+    {
+      "time": "11:30–16:30",
+      "shared": "受付"
+    },
+    {
+      "time": "12:00–12:05",
+      "shared": "オープニング｜GDG DevFest Tokyo オープニング — Naoya"
+    },
+    {
+      "time": "12:05–12:20",
+      "shared": "Greeting from Google DevRel — Sherry Xu"
+    },
+    {
+      "time": "12:20–12:50",
+      "shared": "Keynote 1｜The Agentic Future of Workload Gravity — Matt Thompson（English）"
+    },
+    {
+      "time": "12:50–13:20",
+      "shared": "Keynote 2｜Community Panel Discussion — 河合 俊典・mayah・若狹 建・鈴木拓生"
+    },
+    {
+      "time": "13:40–14:25",
+      "events": [
+        [
+          "A-1",
+          "主要スウォーム開発フレームワーク12時間ガチ比較と、AIを統制するエンジニアの新たな仕事",
+          "足立 昌彦・佐藤 一憲",
+          ""
+        ],
+        [
+          "B-1",
+          "AIエージェントを「動く」で終わらせない ― Google Cloud で考える、サービス選定から本番運用まで",
+          "岡安 優 / Mario・岩尾 一優・杉山 阿聖",
+          ""
+        ],
+        [
+          "C-1",
+          "AIを理解して使おう: TransformerからGeminiの最新情報",
+          "tsho / Sho Tanaka・おおたまん",
+          ""
+        ],
+        [
+          "H-1",
+          "Beyond Vibe Coding! Hands-on Development with “Gemini Notebook × AI Studio” from a Google Expert",
+          "ハレン（English・事前登録必須）",
+          ""
+        ]
+      ]
+    },
+    {
+      "time": "14:35–15:20",
+      "events": [
+        [
+          "A-2",
+          "[ライブデモ] ウェブフロントエンド開発の新しい日常",
+          "lacolaco・saku",
+          ""
+        ],
+        [
+          "B-2",
+          "AIによってOLAPとOLTPでエンジニアは何が変わるのか？",
+          "なかむら さとる・sinmetal・na0",
+          ""
+        ],
+        [
+          "C-2",
+          "〖朗報〗IT歴20年・HPすら作れなかった私が、Google Workspaceで社内アプリを作れるようになった話",
+          "松川 将士",
+          ""
+        ],
+        null
+      ]
+    },
+    {
+      "time": "15:35–16:20",
+      "events": [
+        [
+          "A-3",
+          "AI と作るモバイルアプリ: 2週間の 3D ゲーム開発と DroidKaigi 公式アプリの舞台裏",
+          "mhidaka・あんざいゆき (yanzm)・ゴールドナ ルーカス・kitakkun",
+          ""
+        ],
+        [
+          "B-3",
+          "AI エージェントを拡張する外部サービス連携の全貌 〜 Google 検索・マップ・Agent Retrieval から自社API・MCPまで",
+          "佐藤 一憲・石原 祥太郎",
+          "English Session｜16:15終了"
+        ],
+        [
+          "C-3",
+          "みんなの Google Apps Script (GAS)、AI で広がる業務自動化のいま",
+          "新田ひろこ・kimura・森田 嶺・北瀬 公彦",
+          ""
+        ],
+        [
+          "H-2",
+          "デザインスプリント: Google 式プロダクトづくりワークショップ！生成 AI でアイデアから動くプロトタイプまで！",
+          "安藤 幸央・小手川 寛人",
+          "事前登録必須｜17:15終了"
+        ]
+      ]
+    },
+    {
+      "time": "16:30–17:15",
+      "events": [
+        [
+          "A-4",
+          "「コード品質に 10+ 年注力してきた人」は、AI 時代に何を思うか",
+          "munetoshi",
+          ""
+        ],
+        [
+          "B-4",
+          "Android アプリに AI を組み込む : どこで動かし、どう見せるか",
+          "mhidaka・あんざいゆき (yanzm)・takahirom・りうねん（RyuNen344）",
+          ""
+        ],
+        [
+          "C-4",
+          "「動いた！」のその先へ。ビルダーのアイデアをセキュアに、強く、美しく育てる技術",
+          "田中 洋一郎・あんざいゆき (yanzm)・えーじ・坂田純・矢倉 眞隆",
+          ""
+        ],
+        null
+      ]
+    },
+    {
+      "time": "17:25–17:55",
+      "shared": "大LT大会｜ランドアップ・デイビッド・カイザー・Sakura Y・Ayarin・いたこす・Ichi"
+    },
+    {
+      "time": "17:55–18:00",
+      "shared": "クロージング"
+    },
+    {
+      "time": "18:30–20:00",
+      "shared": "懇親会（有料・事前登録必要）"
+    }
+  ]
+}
