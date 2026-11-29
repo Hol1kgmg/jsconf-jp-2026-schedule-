@@ -1,4 +1,8 @@
-# Event Schedule
+# Tech Event Schedule Manager
+
+Your schedule, across every tech event.
+
+複数の技術イベント・カンファレンスのスケジュールをまとめて表示・管理できる、Vanilla JavaScript 製の軽量なスケジュールマネージャーです。
 
 Vanilla JavaScript で動作する、複数イベント対応のスケジュールビューアです。ビルドツールやフレームワークは不要で、GitHub Pages などの静的ホスティングで動作します。
 
