@@ -20,6 +20,9 @@ python3 -m http.server 8000
 
 1. `data/schedules/` にイベントの JSON ファイルを追加します。
 2. `events.json` の `events` 配列にイベント情報を追加します。
+3. `events/<イベントID>/index.html` にイベント個別ページを追加します（既存の `events/jsconf-jp-2026/index.html` をテンプレートとしてコピーし、相対パスを維持してください）。
+
+トップページは `events.json` からイベントカードを自動生成します。各カードは `events/<イベントID>/` へ移動し、個別ページはURLのイベントIDに対応するスケジュールを表示します。
 
 `events.json` の例：
 
