@@ -66,18 +66,26 @@ async function selectEvent(eventId, { updateHistory = true } = {}) {
   const event = events.find((item) => item.id === eventId) ?? events[0];
   if (!event) throw new Error("events.json にイベントが登録されていません");
 
+  const switchingEvent = activeEvent !== null && activeEvent.id !== event.id;
   elements.schedule.innerHTML = '<p class="note">スケジュールを読み込んでいます…</p>';
   activeEvent = event;
   activeSchedule = await loadEvent(event);
   elements.title.textContent = activeSchedule.name || event.name;
   elements.subtitle.textContent = event.subtitle || "";
   elements.selector.value = event.id;
-  elements.footer.innerHTML = event.officialScheduleUrl
-    ? `出典：<a href="${event.officialScheduleUrl}" target="_blank" rel="noopener">${event.officialScheduleLabel || "公式スケジュール"}</a> · 内容・時刻は公式ページの更新により変更される場合があります。`
-    : "";
+  elements.footer.replaceChildren();
+  if (event.officialScheduleUrl) {
+    const link = document.createElement("a");
+    link.href = event.officialScheduleUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = event.officialScheduleLabel || "公式スケジュール";
+    elements.footer.append("出典：", link, " · 内容・時刻は公式ページの更新により変更される場合があります。");
+  }
   document.title = `${activeSchedule.name || event.name} スケジュール`;
 
-  readSelection(activeSchedule);
+  if (switchingEvent) selected.clear();
+  else readSelection(activeSchedule);
   if (updateHistory) writeUrl();
   render();
   updateStatus();
