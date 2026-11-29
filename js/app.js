@@ -70,8 +70,8 @@ async function selectEvent(eventId, { updateHistory = true } = {}) {
   elements.schedule.innerHTML = '<p class="note">スケジュールを読み込んでいます…</p>';
   activeEvent = event;
   activeSchedule = await loadEvent(event);
-  elements.title.textContent = activeSchedule.name || event.name;
-  elements.subtitle.textContent = event.subtitle || "";
+  elements.title.textContent = "Tech Event Schedule Manager";
+  elements.subtitle.textContent = event.subtitle ? `${activeSchedule.name || event.name} · ${event.subtitle}` : (activeSchedule.name || event.name);
   elements.selector.value = event.id;
   elements.footer.replaceChildren();
   if (event.officialScheduleUrl) {
@@ -82,7 +82,7 @@ async function selectEvent(eventId, { updateHistory = true } = {}) {
     link.textContent = event.officialScheduleLabel || "公式スケジュール";
     elements.footer.append("出典：", link, " · 内容・時刻は公式ページの更新により変更される場合があります。");
   }
-  document.title = `${activeSchedule.name || event.name} スケジュール`;
+  document.title = `Tech Event Schedule Manager | ${activeSchedule.name || event.name}`;
 
   if (switchingEvent) selected.clear();
   else readSelection(activeSchedule);
